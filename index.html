@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhir Parekh — Biomedical Engineering</title>
+<meta name="description" content="Biomedical engineering student at Texas A&amp;M. Medical device design, electromechanical prototyping, and clinical machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE5;
+  --paper-deep:#E8E2D6;
+  --ink:#151A21;
+  --ink-soft:#4A5361;
+  --ink-faint:#8A9099;
+  --accent:#B33A21;
+  --accent-soft:#D9714F;
+  --rule:#151A2118;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(1.5rem,5vw,6rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(1rem,.5vw + .9rem,1.125rem);
+  line-height:1.62;
+  font-weight:300;
+  overflow-x:hidden;
+}
+/* drafting grid */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--rule) 1px,transparent 1px),
+    linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 120% 80% at 50% 0%,#000 20%,transparent 75%);
+  opacity:.75;
+}
+/* paper grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+a{color:inherit;text-decoration:none}
+
+/* ── reveal ── */
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}}
+
+/* ── masthead ── */
+.mast{padding:clamp(3.5rem,9vh,7rem) 0 clamp(2.5rem,6vh,4rem);border-bottom:1.5px solid var(--ink)}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;gap:1.1rem;align-items:center;margin-bottom:2rem}
+.tag::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.25}
+h1{
+  font-family:var(--display);font-weight:300;
+  font-size:clamp(3rem,11vw,8.5rem);line-height:.86;letter-spacing:-.035em;
+  font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;
+}
+h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.lede{
+  margin-top:2.2rem;max-width:44ch;font-size:clamp(1.1rem,.6vw + 1rem,1.4rem);
+  line-height:1.55;color:var(--ink-soft);
+}
+.lede b{font-weight:400;color:var(--ink);border-bottom:1px solid var(--accent-soft)}
+.meta{
+  margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--ink-soft);
+}
+.meta a{border-bottom:1px solid var(--ink-faint);padding-bottom:2px;transition:color .25s,border-color .25s}
+.meta a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ── section head ── */
+.sec-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-faint);padding:clamp(3rem,7vh,5rem) 0 1.4rem;border-bottom:1px solid var(--rule);
+}
+.sec-head span:first-child{color:var(--ink)}
+
+/* ── project sheets ── */
+.sheet{
+  display:grid;grid-template-columns:5.5rem 1fr;gap:0 clamp(1rem,3vw,3rem);
+  padding:clamp(2.5rem,5vh,4rem) 0;border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.sheet:hover .num{color:var(--accent)}
+.sheet:hover .ttl::after{width:100%}
+.num{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--ink-faint);
+  padding-top:.75rem;transition:color .35s;
+}
+.num small{display:block;margin-top:.45rem;font-size:.66rem;letter-spacing:.14em;line-height:1.7;color:var(--ink-faint)}
+.ttl{
+  font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 100,"WONK" 1;
+  font-size:clamp(1.7rem,3.6vw,3.05rem);line-height:1.02;letter-spacing:-.02em;
+  display:inline;background-image:linear-gradient(var(--accent),var(--accent));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0 1.5px;
+  transition:background-size .5s cubic-bezier(.2,.7,.3,1);
+}
+.sheet:hover .ttl{background-size:100% 1.5px}
+.sub{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:1rem;
+}
+.sub b{color:var(--accent);font-weight:500}
+.desc{margin-top:1.3rem;max-width:60ch;color:var(--ink-soft)}
+.desc strong{font-weight:400;color:var(--ink)}
+
+.specs{
+  margin-top:1.8rem;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  border-top:1px solid var(--rule);
+}
+.spec{padding:.9rem 1.1rem .9rem 0;border-right:1px solid var(--rule)}
+.spec:last-child{border-right:none}
+.spec dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.spec dd{
+  font-family:var(--display);font-variation-settings:"opsz" 40;
+  font-size:1.55rem;font-weight:500;line-height:1.15;margin-top:.3rem;letter-spacing:-.01em;
+}
+.spec dd small{font-size:.8rem;font-family:var(--body);font-weight:300;color:var(--ink-soft);letter-spacing:0}
+
+.stack{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;
+  padding:.3rem .65rem;border:1px solid var(--rule);border-radius:2px;
+  color:var(--ink-soft);background:#ffffff55;
+}
+.go{
+  margin-top:1.9rem;display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:.35rem;
+  transition:color .3s,border-color .3s,gap .3s;
+}
+.go:hover{color:var(--accent);border-color:var(--accent);gap:1rem}
+.go span{transition:transform .3s}
+.go:hover span{transform:translateX(3px)}
+
+/* ── two-col blocks ── */
+.cols{display:grid;grid-template-columns:5.5rem 1fr;gap:0 clamp(1rem,3vw,3rem);padding:clamp(2rem,4vh,3rem) 0;border-bottom:1px solid var(--rule)}
+.cols .num{padding-top:.4rem}
+.role{margin-bottom:2rem}
+.role:last-child{margin-bottom:0}
+.role h3{font-family:var(--display);font-weight:500;font-size:1.3rem;font-variation-settings:"opsz" 40;letter-spacing:-.01em}
+.role .sub{margin-top:.45rem}
+.role p{margin-top:.7rem;max-width:60ch;color:var(--ink-soft)}
+
+.awards{list-style:none}
+.awards li{
+  display:grid;grid-template-columns:auto 1fr;gap:.9rem;
+  padding:.85rem 0;border-bottom:1px solid var(--rule);align-items:baseline;
+}
+.awards li:last-child{border-bottom:none}
+.awards b{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
+.awards span{color:var(--ink-soft)}
+
+/* ── footer ── */
+footer{padding:clamp(4rem,10vh,7rem) 0 3rem;border-top:1.5px solid var(--ink);margin-top:clamp(3rem,6vh,5rem)}
+.big-link{
+  font-family:var(--display);font-weight:300;font-variation-settings:"opsz" 144,"WONK" 1;
+  font-size:clamp(2rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.03em;
+  display:inline-block;transition:color .3s;
+}
+.big-link:hover{color:var(--accent);font-style:italic}
+.colophon{
+  margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+@media(max-width:680px){
+  .sheet,.cols{grid-template-columns:1fr;gap:1rem}
+  .num{padding-top:0;display:flex;gap:1.2rem;align-items:baseline}
+  .num small{margin-top:0}
+  .spec{border-right:none;border-bottom:1px solid var(--rule)}
+  .specs{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="tag rise" style="animation-delay:.05s">Biomedical Engineering · Texas A&amp;M · B.S. 2028</div>
+    <h1 class="rise" style="animation-delay:.15s">Dhir<br>Pa<em>r</em>ekh</h1>
+    <p class="lede rise" style="animation-delay:.3s">
+      I design <b>medical devices</b> that have to survive contact with a real patient —
+      mechanical design in SolidWorks, electronics I lay out myself, and the validation
+      work that proves the thing actually does what the drawing says.
+    </p>
+    <div class="meta rise" style="animation-delay:.42s">
+      <span>Missouri City, TX</span>
+      <a href="mailto:dhirp007@gmail.com">dhirp007@gmail.com</a>
+      <a href="https://www.linkedin.com/in/dhir-parekh-555b15272">LinkedIn</a>
+      <a href="https://github.com/dhir08">GitHub</a>
+    </div>
+  </header>
+
+  <div class="sec-head"><span>Selected Projects</span><span>04 Entries</span></div>
+
+  <!-- 01 -->
+  <article class="sheet">
+    <div class="num">01<small>2026<br>Jan — present</small></div>
+    <div>
+      <a href="https://github.com/dhir08/ankl-prosthetic-ankle"><h2 class="ttl">A 3-DOF Pediatric Prosthetic Ankle</h2></a>
+      <div class="sub">Mechanical Design · Electromechanical Integration · <b>ANKL</b></div>
+      <p class="desc">
+        Commercial ankles are adult hardware scaled down, which puts the wrong mass at the far end of a
+        limb that has less strength to swing it. I built a three-degree-of-freedom ankle emulating natural
+        gait for a pediatric patient — <strong>five 3D-printed iterations</strong>, linear actuators, custom joints,
+        and a kinematic model sizing actuator stroke before anything went to the printer. Designing the
+        schematics and PCB from scratch collapsed the wiring harness, which let the mechanical envelope shrink around it.
+      </p>
+      <dl class="specs">
+        <div class="spec"><dt>Weight reduction</dt><dd>1.6<small>×</small></dd></div>
+        <div class="spec"><dt>Degrees of freedom</dt><dd>3</dd></div>
+        <div class="spec"><dt>Design iterations</dt><dd>5</dd></div>
+      </dl>
+      <div class="stack">
+        <span class="chip">SolidWorks</span><span class="chip">FEA</span><span class="chip">Custom PCB</span>
+        <span class="chip">Linear Actuators</span><span class="chip">3D Printing</span><span class="chip">Kinematics</span>
+      </div>
+      <a class="go" href="https://github.com/dhir08/ankl-prosthetic-ankle">View repository <span>→</span></a>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="sheet">
+    <div class="num">02<small>2026<br>Mar — Apr</small></div>
+    <div>
+      <a href="https://github.com/dhir08/nec-neonatal-monitor"><h2 class="ttl">A Bedside Monitor for Necrotizing Enterocolitis</h2></a>
+      <div class="sub">Mechanical Design · FEA Validation · <b>NEC Monitor</b></div>
+      <p class="desc">
+        In the NICU, abdominal distension in necrotizing enterocolitis is measured with a tape measure —
+        tension varies by who's holding it, landmarks drift between shifts, and clinicians act on the
+        <em>trend</em>, which inherits every bit of that noise. I designed a hitch-like latch mechanism that
+        converts distension into displacement and syncs electronics into the latch itself, so there's no
+        compliant linkage between the measurement and the number. <strong>Safety verified through FEA and
+        simulated force-exertion testing</strong> before any contact was contemplated.
+      </p>
+      <dl class="specs">
+        <div class="spec"><dt>Design iterations</dt><dd>5</dd></div>
+        <div class="spec"><dt>Presented to</dt><dd>200<small>+ attendees</small></dd></div>
+        <div class="spec"><dt>Validation</dt><dd style="font-size:1.05rem;padding-top:.35rem">FEA + force testing</dd></div>
+      </dl>
+      <div class="stack">
+        <span class="chip">SolidWorks</span><span class="chip">FEA</span><span class="chip">Force Simulation</span>
+        <span class="chip">Embedded Electronics</span><span class="chip">DFM</span>
+      </div>
+      <a class="go" href="https://github.com/dhir08/nec-neonatal-monitor">View repository <span>→</span></a>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="sheet">
+    <div class="num">03<small>2025—26<br>Oct — Apr</small></div>
+    <div>
+      <a href="https://github.com/dhir08/laryngeal-aspiration-sensor"><h2 class="ttl">Catching the Cough That Never Comes</h2></a>
+      <div class="sub">Sensor Prototyping · Signal Classification · <b>Sling Health GI</b></div>
+      <p class="desc">
+        Silent aspiration produces no cough and no visible distress — which is exactly what makes it a
+        leading path to aspiration pneumonia. To flag the absence of a protective cough, you first have to
+        detect one reliably and separate it from the thing a throat does constantly. I built an
+        <strong>Arduino accelerometer matrix sampling laryngeal vibration at 100 Hz</strong>, iterating sensor count and
+        on-throat placement until the signal held across subjects rather than across one neck. No microphone,
+        so nothing is ever recorded.
+      </p>
+      <dl class="specs">
+        <div class="spec"><dt>Classification accuracy</dt><dd>83<small>%</small></dd></div>
+        <div class="spec"><dt>Sampling rate</dt><dd>100<small> Hz</small></dd></div>
+        <div class="spec"><dt>Human subjects</dt><dd>10</dd></div>
+      </dl>
+      <div class="stack">
+        <span class="chip">Arduino</span><span class="chip">Accelerometer Array</span><span class="chip">Signal Processing</span>
+        <span class="chip">Feature Extraction</span><span class="chip">Human Testing</span>
+      </div>
+      <a class="go" href="https://github.com/dhir08/laryngeal-aspiration-sensor">View repository <span>→</span></a>
+    </div>
+  </article>
+
+  <!-- 04 -->
+  <article class="sheet">
+    <div class="num">04<small>2026<br>Jan — May</small></div>
+    <div>
+      <a href="https://github.com/dhir08/brain-tumor-mri-classifier"><h2 class="ttl">Brain Tumor MRI Classification with Grad-CAM</h2></a>
+      <div class="sub">Deep Learning · Explainable AI · <b>BMEN 207 Honors</b></div>
+      <p class="desc">
+        Four-class tumor triage — glioma, meningioma, pituitary, none — over <strong>7,023 MRI scans</strong> using
+        ResNet-50 under a two-phase transfer learning schedule. Accuracy alone doesn't make a model clinically
+        usable; a physician needs to see what it looked at. Grad-CAM heatmaps localize the regions driving each
+        prediction, which is how you catch a classifier reading scanner watermarks instead of tumor mass.
+        Validated externally against TCIA samples to measure the generalization gap honestly.
+      </p>
+      <dl class="specs">
+        <div class="spec"><dt>MRI scans</dt><dd>7,023</dd></div>
+        <div class="spec"><dt>Training split</dt><dd>1,400<small>/class</small></dd></div>
+        <div class="spec"><dt>Held-out batches</dt><dd>4 <small>× 400</small></dd></div>
+      </dl>
+      <div class="stack">
+        <span class="chip">PyTorch</span><span class="chip">ResNet-50</span><span class="chip">Grad-CAM</span>
+        <span class="chip">Transfer Learning</span><span class="chip">Albumentations</span><span class="chip">scikit-learn</span>
+      </div>
+      <a class="go" href="https://github.com/dhir08/brain-tumor-mri-classifier">View repository <span>→</span></a>
+    </div>
+  </article>
+
+  <div class="sec-head"><span>Experience</span><span>Research &amp; Industry</span></div>
+
+  <section class="cols">
+    <div class="num">05<small>Roles</small></div>
+    <div>
+      <div class="role">
+        <h3>Data Science Intern — Houston Methodist</h3>
+        <div class="sub">June 2026 — Present · Houston, TX</div>
+        <p>Built a bloodstream infection mortality-risk classifier reaching 0.85 AUC over 1,901 patient
+        records, and cut pipeline runtime 5× with vectorized pandas/NumPy operations atop a 200+ marker
+        SQL database built from scratch.</p>
+      </div>
+      <div class="role">
+        <h3>Undergraduate Researcher — Lele Mechano-biology Lab</h3>
+        <div class="sub">December 2025 — Present · Texas A&amp;M University</div>
+        <p>Quantified cellular transport rates and nuclear lamina deformation across 6 PDMS microfluidic
+        devices, then trained deep learning models on the imaging data to classify deformation subtypes
+        against cancer grade, type, and aggression at over 90% accuracy.</p>
+      </div>
+      <div class="role">
+        <h3>Engineering Lab Intern — Principle Health Systems</h3>
+        <div class="sub">June 2024 — September 2024 · League City, TX</div>
+        <p>Cut clinical specimen delivery time 40% by building autonomous lab transport rovers. Refined the
+        chassis in SolidWorks for manufacturing feasibility across 6 iterations, and mounted LiDAR and camera
+        modules — tuning placement and field of view to 84% detection success on localization benchmarks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="num">06<small>Honors</small></div>
+    <div>
+      <ul class="awards">
+        <li><b>1st + Choice</b><span>Sling Health EXPO — 1st Place and Audience Choice, presenting the silent aspiration device to 150+ attendees</span></li>
+        <li><b>3rd / 100+</b><span>MedXplore 2026 — Cardio 1st, Overall 3rd, for an ML model and sensor patch addressing heart failure detection</span></li>
+        <li><b>Scholar</b><span>Brown Foundation Scholar and E2EnMed Candidate, Texas A&amp;M University</span></li>
+        <li><b>400+ Vol.</b><span>BUILD Development &amp; Training Command Team — directing volunteers building medical shipping containers for non-profits</span></li>
+        <li><b>Eagle</b><span>Eagle Scout, Boy Scouts of America</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <a class="big-link" href="mailto:dhirp007@gmail.com">Let's build something →</a>
+    <div class="colophon">
+      <span>dhirp007@gmail.com</span>
+      <a href="https://www.linkedin.com/in/dhir-parekh-555b15272">LinkedIn</a>
+      <a href="https://github.com/dhir08">GitHub</a>
+      <span>Missouri City, TX</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
